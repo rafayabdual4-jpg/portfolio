@@ -1,0 +1,29 @@
+{
+  "name": "portfolio",
+  "version": "1.0.0",
+  "description": "Personal portfolio website with automated testing and CI/CD using GitHub Actions and GitHub Pages – CSC323 Software Engineering",
+  "main": "index.js",
+  "scripts": {
+    "test": "npm run test:html && npm run test:links && npm run test:browser",
+    "build": "node scripts/prepare.js",
+    "test:html": "html-validate dist/portfolio/**/*.html",
+    "test:links": "node scripts/check-links.js",
+    "test:browser": "playwright test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rafayabdual4-jpg/portfolio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/rafayabdual4-jpg/portfolio/issues"
+  },
+  "homepage": "https://github.com/rafayabdual4-jpg/portfolio#readme",
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "html-validate": "11.30.0"
+  }
+}
