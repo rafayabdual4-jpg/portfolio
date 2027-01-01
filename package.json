@@ -4,9 +4,11 @@
   "description": "Personal portfolio website with automated testing and CI/CD using GitHub Actions and GitHub Pages – CSC323 Software Engineering",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "npm run test:html && npm run test:links && npm run test:browser",
     "build": "node scripts/prepare.js",
-    "test:html": "html-validate dist/portfolio/**/*.html"
+    "test:html": "html-validate dist/portfolio/**/*.html",
+    "test:links": "node scripts/check-links.js",
+    "test:browser": "playwright test"
   },
   "repository": {
     "type": "git",
