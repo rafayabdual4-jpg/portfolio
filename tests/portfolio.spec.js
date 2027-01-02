@@ -62,12 +62,20 @@ test("Navigation links work correctly", async ({ page }) => {
     }
 });
 
-test("Professional contact link is correct", async ({ page }) => {
+test("Professional contact links are correct", async ({ page }) => {
     await page.goto("./");
 
-    await expect(page.locator("#contact a"))
-        .toHaveAttribute(
-            "href",
-            "mailto:rafayabdul0755@gmail.com"
-        );
+    await expect(
+        page.getByRole("link", { name: "Send Email" })
+    ).toHaveAttribute(
+        "href",
+        "mailto:rafayabdul0755@gmail.com"
+    );
+
+    await expect(
+        page.getByRole("link", { name: "Open Gmail" })
+    ).toHaveAttribute(
+        "href",
+        "https://mail.google.com/mail/?view=cm&fs=1&to=rafayabdul0755@gmail.com"
+    );
 });
